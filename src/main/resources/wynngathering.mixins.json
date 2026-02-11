@@ -1,0 +1,44 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "wynngathering.mixin.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MixinClientConnection",
+    "MixinAbstractBlockStatev",
+    "MixinBlock",
+    "MixinBlockModelRenderer",
+    "MixinBlockOcclusionCache",
+    "MixinCamera",
+    "MixinChatHud",
+    "MixinClientChunkManager",
+    "MixinClientCommonNetworkHandler",
+    "MixinClientPlayerEntity",
+    "MixinClientPlayerInteractionManager",
+    "MixinClientPlayNetworkHandler",
+    "MixinClientWorld",
+    "MixinEntity",
+    "MixinEntityRenderer",
+    "MixinFluidRenderer",
+    "MixinGameRenderer",
+    "MixinHandledScreen",
+    "MixinInGameHud",
+    "MixinKeyboard",
+    "MixinLivingEntityRenderer",
+    "MixinMinecraftClient",
+    "MixinMouse",
+    "MixinSodiumFluidRenderer",
+    "MixinSplashOverlay",
+    "MixinStainedGlassBlock",
+    "MixinTerrainRenderContext",
+    "MixinWorldRenderer"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

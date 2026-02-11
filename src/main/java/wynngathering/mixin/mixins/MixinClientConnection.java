@@ -1,0 +1,23 @@
+package wynngathering.mixin.mixins;
+
+import net.minecraft.network.ClientConnection;
+import net.minecraft.network.listener.PacketListener;
+import net.minecraft.network.packet.Packet;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import wynngathering.event.events.ServerPacketEvent;
+
+@Mixin(ClientConnection.class)
+public class MixinClientConnection {
+
+    @Inject(at = @At("HEAD"),
+            method = "handlePacket",
+            cancellable = true)
+    private static  void handlePacket(Packet packet, PacketListener listener, CallbackInfo ci) {
+            ServerPacketEvent s=  new ServerPacketEvent(packet);
+            s.call();
+            if(s.isCancelled())ci.cancel();
+    }
+}
